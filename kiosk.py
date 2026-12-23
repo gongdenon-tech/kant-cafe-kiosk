@@ -19,6 +19,8 @@ print("0. 결제하기")
 
 while True:
     choice = int(input("메뉴 번호: "))
+    if choice == 0 :
+        break
 
     # TODO 2. choice가 0이면 반복문을 종료하세요.
 
