@@ -29,7 +29,7 @@ while True:
             selected = menu["id"]
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
-    if len(menus) < selected:
+    if selected is None :
             print("없는 메뉴입니다. 다시 선택해주세요.")
             continue
     # TODO 5. 수량을 입력받으세요.
@@ -50,7 +50,18 @@ while True:
 if cart == [] :
     print("주문 내역이 없습니다.")
 else :
+    sum = 0
     print("=== 영수증 ===")
     for menu in cart :
+        sum += menu["price"]*menu["count"]
         print(f"{menu["name"]} x {menu["count"]} = {menu["price"]*menu["count"]}원")
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+    if sum >= 10000:
+        charge = int(sum*0.9)
+        discount = int(sum*0.1)
+    else :
+        charge = sum
+        discount = 0
+    print(f"합계: {sum}원")
+    print(f"할인: -{discount}원")
+    print(f"결제 금액: {charge}원")
